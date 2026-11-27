@@ -9,13 +9,19 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+
 # ── Security ──────────────────────────────────────────────────────────────────
 SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY",
     "django-insecure-hiretrack-dev-key-change-in-production-!!",
 )
 DEBUG = os.environ.get("DJANGO_DEBUG", "True") == "True"
-ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+ALLOWED_HOSTS = (
+    [".vercel.app", "localhost", "127.0.0.1"]
+    if IS_VERCEL
+    else os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+)
 
 # ── Applications ──────────────────────────────────────────────────────────────
 DJANGO_APPS = [
@@ -76,10 +82,11 @@ TEMPLATES = [
 ]
 
 # ── Database ──────────────────────────────────────────────────────────────────
+_default_sqlite_path = "/tmp/db.sqlite3" if IS_VERCEL else str(BASE_DIR / "db.sqlite3")
 DATABASES = {
     "default": {
         "ENGINE": os.environ.get("DB_ENGINE", "django.db.backends.sqlite3"),
-        "NAME": os.environ.get("DB_NAME", str(BASE_DIR / "db.sqlite3")),
+        "NAME": os.environ.get("DB_NAME", _default_sqlite_path),
         "USER": os.environ.get("DB_USER", ""),
         "PASSWORD": os.environ.get("DB_PASSWORD", ""),
         "HOST": os.environ.get("DB_HOST", ""),
