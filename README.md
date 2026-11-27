@@ -9,12 +9,12 @@
 [![DRF](https://img.shields.io/badge/DRF-3.14-red?style=for-the-badge)](https://django-rest-framework.org)
 [![JWT](https://img.shields.io/badge/Auth-JWT-000000?style=for-the-badge&logo=json-web-tokens)](https://django-rest-framework-simplejwt.readthedocs.io)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://docker.com)
-[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/lasmeldas/HireTrack/actions)
+[![Live Demo](https://img.shields.io/badge/Live%20API-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://hiretrack-api-five.vercel.app)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 *A production-grade REST API for tracking job applications, managing interview pipelines, and analysing your job search funnel — built with Django REST Framework, JWT authentication, OpenAPI docs, Docker, and CI/CD.*
 
-[API Docs](#-api-documentation) · [Quick Start](#-quick-start) · [Architecture](#-architecture) · [Testing](#-testing)
+[🌐 Live Swagger API](https://hiretrack-api-five.vercel.app) · [API Docs](#-api-documentation) · [Quick Start](#-quick-start) · [Architecture](#-architecture) · [Testing](#-testing)
 
 </div>
 
